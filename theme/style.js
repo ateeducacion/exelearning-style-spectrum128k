@@ -415,13 +415,6 @@ var eXeSpectrum128kStyle = {
                 eXeSpectrum128kStyle.truncate($('.page-header .page-title').text()) +
                 '</span></strong></li>';
             var extra = '';
-            var loc = window.location.href;
-            loc = loc.split('/');
-            loc = loc[loc.length - 1];
-            loc = loc.split('?');
-            loc = loc[0];
-            loc = loc.split('#');
-            loc = loc[0];
             var mainTit = '';
             var mainLnk = '';
             $('#siteNav a').each(function (x) {
@@ -430,8 +423,7 @@ var eXeSpectrum128kStyle = {
                     mainTit = e.text();
                     mainLnk = e.attr('href');
                 }
-                var ref = e.attr('href');
-                if (ref == loc || ref.endsWith('/' + loc)) {
+                if (e.hasClass('active')) {
                     var li = e.parent();
                     li.parents('li').each(function () {
                         var a = $('a', this).eq(0);
@@ -447,21 +439,13 @@ var eXeSpectrum128kStyle = {
                     });
                 }
             });
-            if ($('html').attr('id') == 'exe-index') {
-                extra = '';
-                res = '';
-            }
-            var img = 'theme/img/home.png';
-            if ($('html').attr('id') != 'exe-index') img = '../' + img;
             var tit = eXeSpectrum128kStyle.removeQuotes(mainTit);
             return (
                 '<li><a href="' +
                 mainLnk +
                 '" id="siteBreadcrumbsHome" title="' +
                 tit +
-                '"><img src="' +
-                img +
-                '" width="19" height="19" alt="' +
+                '"><img width="19" height="19" alt="' +
                 tit +
                 '"><span class="sr-av">' +
                 mainTit +
@@ -473,6 +457,8 @@ var eXeSpectrum128kStyle = {
         var breadcrumb =
             '<div id="siteBreadcrumbs"><ul>' + getNodeLinks() + '</ul></div>';
         $('.package-header').prepend(breadcrumb).addClass('width-breadcrumbs');
+        // Set the image through the DOM so the package reader can resolve it.
+        $('#siteBreadcrumbsHome img').attr('src', '../theme/img/home.png');
     },
     dropdownMenus: function () {
         if (!this.dropdownNavigation) return;
