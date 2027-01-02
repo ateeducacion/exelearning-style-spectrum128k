@@ -1,5 +1,5 @@
 /* "Edit with eXeLearning" link of the published example. Not part of the style:
-   the example's HTML loads it (see AGENTS.md §6), so exported resources never carry it. */
+   the example's HTML loads it (see "Regenerate the example" in AGENTS.md), so exported resources never carry it. */
 (function () {
     if (document.querySelector('.exe-open-exelearning')) return;
     var style = document.createElement('style');
